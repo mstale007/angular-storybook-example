@@ -2,7 +2,6 @@ import { CommonModule } from '@angular/common';
 import { moduleMetadata } from '@storybook/angular';
 import { Story } from '@storybook/angular/types-6-0';
 import { LinkComponent } from '../link.component';
-import { withKnobs, text, select } from '@storybook/addon-knobs';
 
 export default {
   title: 'Components/Link',
@@ -12,18 +11,11 @@ export default {
       declarations: [LinkComponent],
       imports: [CommonModule],
     }),
-    withKnobs,
   ],
 };
 
-const Template: Story<LinkComponent> = () => ({
-  component: LinkComponent,
-  props: {
-    color: select('Color', ['primary', 'secondary'] , 'primary'),
-    content: text('Text', 'Visit Storybook'),
-    href: 'https://storybook.js.org/',
-    target: '_blank',
-  },
+const Template: Story<LinkComponent> = (args: LinkComponent) => ({
+  props: args,
   template: `
     <app-link
       [color]="color"
@@ -34,4 +26,39 @@ const Template: Story<LinkComponent> = () => ({
     </app-link>
   `,
 });
-export const Examples = Template.bind({});
+
+export const Primary = Template.bind({});
+Primary.args = {
+  color: 'primary',
+  content: 'Primary Link',
+  href: 'https://storybook.js.org/',
+  target: '_blank',
+};
+
+export const Secondary = Template.bind({});
+Secondary.args = {
+  color: 'secondary',
+  content: 'Secondary Link',
+  href: 'https://storybook.js.org/',
+  target: '_blank',
+};
+
+export const LongLabel = Template.bind({});
+LongLabel.args = {
+  ...Primary.args,
+  content: 'This is a link with a very long label to test text wrapping',
+};
+
+export const TargetSelf = Template.bind({});
+TargetSelf.args = {
+  ...Primary.args,
+  content: 'This link opens in the same tab',
+  target: '_self',
+};
+
+export const MissingTarget = Template.bind({});
+MissingTarget.args = {
+  ...Primary.args,
+  content: 'This link has no target, so it uses the default',
+  target: undefined,
+};
