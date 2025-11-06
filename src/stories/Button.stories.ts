@@ -28,12 +28,42 @@ Secondary.args = {
 
 export const Large = Template.bind({});
 Large.args = {
+  primary: true,
   size: 'large',
   label: 'Button',
 };
 
 export const Small = Template.bind({});
 Small.args = {
+  primary: true,
   size: 'small',
   label: 'Button',
+};
+
+export const Medium = Template.bind({});
+Medium.args = {
+  primary: true,
+  size: 'medium',
+  label: 'Button',
+};
+
+export const SecondaryLarge = Template.bind({});
+SecondaryLarge.args = {
+  ...Secondary.args,
+  size: 'large',
+  label: 'Button',
+};
+
+export const SecondarySmall = Template.bind({});
+SecondarySmall.args = {
+  ...Secondary.args,
+  size: 'small',
+  label: 'Button',
+};
+
+export const LongLabel = Template.bind({});
+LongLabel.args = {
+  primary: true,
+  size: 'large',
+  label: 'This is a button with a very long label to test text wrapping',
 };
